@@ -38,7 +38,7 @@ window.DORA2_DATA.shops = [
   },
   {
     id: 's-blacksmith',
-    name: '鍛冶屋 ゴンゴン',
+    name: '鍛冶屋 ゴゴン',
     icon: '⚒️',
     staff: ['ゴゴン', 'ガガン'],
     closedDays: [2], // 火曜

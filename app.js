@@ -999,7 +999,7 @@
                   <button type="button" class="check-toggle ${checked ? 'is-on' : ''}" data-check-id="${esc(u.id)}" aria-label="${esc(u.rank)}を達成済みにする" aria-pressed="${checked}">✓</button>
                 </div>
                 <div class="ic-stats" style="grid-template-columns:1fr;">
-                  <div class="ic-stat"><span>費用（鍛冶屋ゴンゴン）</span><strong>${u.cost.toLocaleString()} コイン</strong></div>
+                  <div class="ic-stat"><span>費用（鍛冶屋ゴゴン）</span><strong>${u.cost.toLocaleString()} コイン</strong></div>
                   <div class="ic-stat"><span>必要素材</span><strong>${esc(u.materials)}</strong></div>
                 </div>
                 <p class="ic-note">${esc(u.effect)}</p>
