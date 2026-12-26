@@ -187,8 +187,8 @@ window.DORA2_DATA.villagers = [
     note: '春に収穫できる「いちご」が好物。果樹の「さくらんぼ」を植えれば大好物も毎年安定供給！'
   },
   {
-    id: 'v-gongon',
-    name: 'ゴンゴン',
+    id: 'v-gogon',
+    name: 'ゴゴン',
     group: '町の住人・お店',
     shopOrRole: '鍛冶屋「ゴンゴン」親方',
     icon: '⚒️',
@@ -203,9 +203,9 @@ window.DORA2_DATA.villagers = [
     id: 'v-gagan',
     name: 'ガガン',
     group: '町の住人・お店',
-    shopOrRole: '鍛冶屋「ゴンゴン」・ゴンゴンの息子',
+    shopOrRole: '鍛冶屋「ゴンゴン」・ゴゴンの息子',
     icon: '🪲',
-    description: 'ゴンゴンの息子。鉱石や化石、カマキリやカブトムシといったかっこいい生き物が大好き！',
+    description: 'ゴゴンの息子。鉱石や化石、カマキリやカブトムシといったかっこいい生き物が大好き！',
     loves: ['マカロニ＆チーズ'],
     likes: ['鉄鉱石', 'カマキリ', 'ヘラクレスオオカブト', 'ラプトルのツメ', 'ティラノの化石'],
     easyGifts: ['鉄鉱石', 'カマキリ'],

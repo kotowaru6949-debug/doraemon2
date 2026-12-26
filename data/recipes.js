@@ -72,7 +72,7 @@ window.DORA2_DATA.recipes = [
     ingredients: ['じゃがいも', 'だいこん', 'タマゴ'],
     bonus: 'しいたけ',
     tags: ['大好物'],
-    note: 'ゴンゴン親方の大好物。冬の定番料理で材料も手頃。'
+    note: 'ゴゴン親方の大好物。冬の定番料理で材料も手頃。'
   },
   {
     id: 'r-loachpot',
@@ -267,7 +267,7 @@ window.DORA2_DATA.recipes = [
     ingredients: ['ほうれんそう', '小麦粉', 'タマゴ'],
     bonus: 'しょうが',
     tags: ['好物'],
-    note: 'ゴンゴン親方の好物。あたたかい麺料理。'
+    note: 'ゴゴン親方の好物。あたたかい麺料理。'
   },
   {
     id: 'r-cookie',
