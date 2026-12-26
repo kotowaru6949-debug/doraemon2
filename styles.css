@@ -1339,6 +1339,55 @@ html[data-theme="dark"] .sb-winter { background: rgba(143,180,240,0.18); color: 
 }
 .rating-stars { color: var(--yellow); font-weight: 900; letter-spacing: 1px; font-size: 0.85rem; }
 
+/* 季節別金策カード */
+.sm-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sm-spring { border-top: 4px solid #e06b88; }
+.sm-summer { border-top: 4px solid #1d8bd1; }
+.sm-autumn { border-top: 4px solid #cf6724; }
+.sm-winter { border-top: 4px solid #4c7ec4; }
+.sm-highlight {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.sm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sm-row {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 8px;
+  align-items: start;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+}
+.sm-row p {
+  margin: 0;
+  font-size: 0.81rem;
+  color: var(--text-sub);
+  line-height: 1.5;
+}
+.sm-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.sm-early { background: var(--green-soft); color: var(--green); }
+.sm-mid { background: var(--blue-soft); color: var(--blue); }
+.sm-late { background: var(--yellow-soft); color: var(--yellow); }
+
 /* ネイティブモーダル */
 .detail-dialog {
   width: min(92vw, 560px);

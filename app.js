@@ -1212,6 +1212,37 @@
         </article>
       `).join('');
     }
+    const seasonalMoney = document.getElementById('guide-seasonal-money');
+    if (seasonalMoney) {
+      seasonalMoney.innerHTML = (guides.seasonalMoneyMaking || []).map(sm => `
+        <article class="info-card sm-card sm-${esc(sm.season)}">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <span class="season-badge sb-${esc(sm.season)}">${sm.icon} ${esc(sm.label)}</span>
+            <span class="sm-highlight">${esc(sm.highlight)}</span>
+          </div>
+          <div class="sm-list">
+            <div class="sm-row"><span class="sm-badge sm-early">序盤</span><p>${esc(sm.early)}</p></div>
+            <div class="sm-row"><span class="sm-badge sm-mid">中盤</span><p>${esc(sm.mid)}</p></div>
+            <div class="sm-row"><span class="sm-badge sm-late">終盤</span><p>${esc(sm.late)}</p></div>
+          </div>
+        </article>
+      `).join('');
+    }
+    const fishingSpots = document.getElementById('guide-fishing-spots');
+    if (fishingSpots) {
+      fishingSpots.innerHTML = (guides.fishingSpots || []).map(fs => `
+        <article class="info-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+            <span class="item-pill pill-like">${esc(fs.bestTime)}</span>
+          </div>
+          <h3>${esc(fs.spot)}</h3>
+          <div class="ic-stats" style="grid-template-columns:1fr;margin:8px 0;">
+            <div class="ic-stat"><span>狙い目の魚</span><strong>${esc(fs.targets)}</strong></div>
+          </div>
+          <p>💡 ${esc(fs.tip)}</p>
+        </article>
+      `).join('');
+    }
     const tips = document.getElementById('guide-tips');
     if (tips) {
       tips.innerHTML = (guides.helperTips || []).map(t => `
