@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ja" data-theme="light" data-season="spring">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ドラ牧2 攻略ガイド｜大自然の王国とみんなの家</title>
+  <meta name="description" content="『ドラえもん のび太の牧場物語 大自然の王国とみんなの家』（ドラ牧2）の攻略サイト。住人の好物・逆引き、お店営業チェッカー、作物・金策ソート、料理レシピ、釣り・虫・採掘・ひみつ道具・年間行事をわかりやすく収録。">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">本文へスキップ</a>
+
+  <!-- 水彩背景デコレーション -->
+  <div class="bg-watercolor" aria-hidden="true"></div>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand" id="brand-home-btn" aria-label="ホームへ戻る">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="38" height="38" fill="none">
+            <circle cx="24" cy="24" r="22" fill="#fff7d6" stroke="#c89216" stroke-width="2.5"/>
+            <path d="M12 22c0-6.6 5.4-12 12-12s12 5.4 12 12v4H12v-4z" fill="#facc15" stroke="#926508" stroke-width="2.2"/>
+            <rect x="9" y="25" width="30" height="5" rx="2.5" fill="#fde047" stroke="#926508" stroke-width="2"/>
+            <circle cx="24" cy="34" r="4" fill="#926508"/>
+            <line x1="24" y1="30" x2="24" y2="34" stroke="#926508" stroke-width="2.4"/>
+            <path d="M31 11c5-5 11-2 10 3-1 4-6 5-10 2" fill="#4f9b65" stroke="#2c633c" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>ドラ牧2 攻略ガイド</strong>
+          <small>大自然の王国とみんなの家・イリマ星</small>
+        </span>
+      </button>
+
+      <!-- 横断検索 -->
+      <div class="global-search" id="global-search-wrap">
+        <label for="global-search-input" class="sr-only">全カテゴリ横断検索</label>
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          id="global-search-input"
+          type="search"
+          placeholder="トマト・ベル・どこでもドア・カレー…（/ で検索）"
+          autocomplete="off"
+          aria-expanded="false"
+          aria-controls="search-results-dropdown"
+        >
+        <button type="button" id="search-clear-btn" class="search-clear" hidden aria-label="検索をクリア">✕</button>
+        <div id="search-results-dropdown" class="search-dropdown" role="listbox" aria-label="検索結果" hidden></div>
+        <span id="search-live-status" class="sr-only" aria-live="polite"></span>
+      </div>
+
+      <!-- 季節＆テーマ切替 -->
+      <div class="header-controls">
+        <div class="season-switcher" role="group" aria-label="季節の切り替え">
+          <button type="button" class="season-btn" data-season-set="spring" title="はるの月">🌸<span>春</span></button>
+          <button type="button" class="season-btn" data-season-set="summer" title="なつの月">☀️<span>夏</span></button>
+          <button type="button" class="season-btn" data-season-set="autumn" title="あきの月">🍁<span>秋</span></button>
+          <button type="button" class="season-btn" data-season-set="winter" title="ふゆの月">❄️<span>冬</span></button>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle-btn" aria-label="ダークモード切替" title="昼の牧場／夜の展望台">
+          <span id="theme-toggle-icon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- カテゴリナビ -->
+    <nav class="main-nav" aria-label="攻略カテゴリ">
+      <div class="nav-scroll" id="main-nav-list">
+        <button type="button" class="nav-tab is-active" data-tab="home">🏠 ホーム</button>
+        <button type="button" class="nav-tab" data-tab="villagers">👥 住人・好物</button>
+        <button type="button" class="nav-tab" data-tab="crops">🌱 作物・花・果樹</button>
+        <button type="button" class="nav-tab" data-tab="recipes">🍳 料理レシピ</button>
+        <button type="button" class="nav-tab" data-tab="fish">🎣 釣り（魚）</button>
+        <button type="button" class="nav-tab" data-tab="bugs">🐞 虫とり</button>
+        <button type="button" class="nav-tab" data-tab="ranch">⛏️ 採掘・動物・増築</button>
+        <button type="button" class="nav-tab" data-tab="gadgets">🔔 ひみつ道具</button>
+        <button type="button" class="nav-tab" data-tab="shops">📅 お店・行事・攻略</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- ========== ホーム ========== -->
+    <section id="view-home" class="view is-active" aria-labelledby="home-heading">
+      <div class="hero-card">
+        <div class="hero-body">
+          <span class="hero-pill" id="hero-season-pill">🌸 はるの月 ダッシュボード</span>
+          <h1 id="home-heading">イリマ星の牧場生活、<br>1秒で引けるやさしい攻略本。</h1>
+          <p class="hero-lead">
+            住人の好物・逆引き、昼休み対応のお店チェッカー、季節別の作物・魚・虫、料理レシピ、ひみつ道具まで。
+            アイテムをタップすると<strong>好きな住人＆使う料理</strong>がすぐ分かります！
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-jump="villagers">👥 住人の好物を調べる</button>
+            <button type="button" class="btn btn-soft" data-jump="shops">🏪 今開いてるお店を見る</button>
+            <button type="button" class="btn btn-soft" data-jump="guides-anchor">💡 序盤の進め方</button>
+          </div>
+        </div>
+        <div class="hero-progress-box">
+          <div class="progress-head">
+            <h2>📖 図鑑・進捗チェック</h2>
+            <span class="progress-total" id="home-total-progress">0%</span>
+          </div>
+          <div id="home-progress-bars" class="progress-list"></div>
+          <div class="progress-actions">
+            <button type="button" class="btn btn-xs" id="export-progress-btn">💾 書き出し</button>
+            <label class="btn btn-xs file-btn">
+              📂 読み込み
+              <input type="file" id="import-progress-input" accept="application/json,.json" hidden>
+            </label>
+            <button type="button" class="btn btn-xs btn-danger-soft" id="reset-progress-btn">↺ リセット</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- お店「今、開いてる？」ミニチェッカー -->
+      <section class="panel" aria-labelledby="home-shop-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="home-shop-heading">🏪 お店「今、開いてる？」チェッカー</h2>
+            <p class="panel-sub">昼休み（13:00〜14:00）や定休日を自動判定。<span class="tip-badge">月曜日は全店舗営業！</span></p>
+          </div>
+          <button type="button" class="link-btn" data-jump="shops">詳しく見る →</button>
+        </div>
+        <div id="home-shop-checker"></div>
+      </section>
+
+      <!-- 季節クイック一覧 -->
+      <section class="panel" aria-labelledby="home-season-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="home-season-heading">季節クイックガイド（<span id="home-season-label">はるの月</span>）</h2>
+            <p class="panel-sub">ヘッダーの「春・夏・秋・冬」ボタンと連動して切り替わります。</p>
+          </div>
+        </div>
+        <div class="season-quick-grid" id="home-season-quick"></div>
+      </section>
+
+      <!-- クイックカテゴリカード -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>📚 カテゴリから探す</h2>
+        </div>
+        <div class="quick-nav-grid" id="home-category-cards"></div>
+      </section>
+    </section>
+
+    <!-- ========== 住人・好物 ========== -->
+    <section id="view-villagers" class="view" aria-labelledby="villagers-heading">
+      <div class="page-head">
+        <h1 id="villagers-heading">👥 住人・好物・役割一覧</h1>
+        <p>大好物・好物・序盤おすすめのチップをクリックすると、そのアイテムのレシピや入手条件を詳しく表示します。</p>
+      </div>
+      <div class="filter-bar">
+        <input type="search" id="villager-search" class="filter-input" placeholder="名前・お店・好物で絞り込み…">
+        <div class="chip-group" id="villager-group-filters" role="group" aria-label="所属フィルタ"></div>
+      </div>
+      <div class="count-bar" id="villager-count"></div>
+      <div class="card-grid card-grid-villagers" id="villager-grid"></div>
+    </section>
+
+    <!-- ========== 作物・花・果樹 ========== -->
+    <section id="view-crops" class="view" aria-labelledby="crops-heading">
+      <div class="page-head">
+        <h1 id="crops-heading">🌱 作物・花・果樹一覧</h1>
+        <p>※売値はゲーム内の低品質帯の基本目安です。品質（☆0.5〜☆5）を上げると出荷額が大きく上昇します。カードをタップで「好きな住人＆使う料理」を逆引き！</p>
+      </div>
+      <div class="filter-bar">
+        <input type="search" id="crop-search" class="filter-input" placeholder="作物名・メモで絞り込み…">
+        <select id="crop-season-filter" class="filter-select" aria-label="季節で絞り込み">
+          <option value="all">すべての季節</option>
+          <option value="spring">🌸 はるの月</option>
+          <option value="summer">☀️ なつの月</option>
+          <option value="autumn">🍁 あきの月</option>
+          <option value="winter">❄️ ふゆの月</option>
+        </select>
+        <select id="crop-cat-filter" class="filter-select" aria-label="種類で絞り込み">
+          <option value="all">すべての種類</option>
+          <option value="野菜">野菜</option>
+          <option value="花">花</option>
+          <option value="果樹">果樹</option>
+        </select>
+        <select id="crop-sort" class="filter-select" aria-label="並び替え">
+          <option value="default">並び替え：季節・おすすめ</option>
+          <option value="days-asc">成長が早い順</option>
+          <option value="price-desc">売値が高い順</option>
+          <option value="eff-desc">1日あたりの推定効率順</option>
+        </select>
+        <label class="toggle-check">
+          <input type="checkbox" id="crop-year1-only">
+          <span>1年目のみ</span>
+        </label>
+      </div>
+      <div class="count-bar" id="crop-count"></div>
+      <div class="card-grid card-grid-items" id="crop-grid"></div>
+    </section>
+
+    <!-- ========== 料理レシピ ========== -->
+    <section id="view-recipes" class="view" aria-labelledby="recipes-heading">
+      <div class="page-head">
+        <h1 id="recipes-heading">🍳 料理レシピ＆調理器具</h1>
+        <p>レシピ未購入でも、正しい調理器具と材料を選べば作って図鑑に載せられます！「◯◯の大好物」バッジは住人データと自動連動しています。</p>
+      </div>
+      <div class="panel panel-compact">
+        <h2 class="sub-heading">🥄 調理器具一覧（料理屋 ローバーダイニング）</h2>
+        <div class="utensil-strip" id="utensil-strip"></div>
+      </div>
+      <div class="filter-bar">
+        <input type="search" id="recipe-search" class="filter-input" placeholder="料理名・材料・住人名で絞り込み…">
+        <div class="chip-group" id="recipe-utensil-filters" role="group" aria-label="調理器具フィルタ"></div>
+        <label class="toggle-check">
+          <input type="checkbox" id="recipe-loved-only">
+          <span>大好物・好物ありのみ</span>
+        </label>
+      </div>
+      <div class="count-bar" id="recipe-count"></div>
+      <div class="card-grid card-grid-items" id="recipe-grid"></div>
+    </section>
+
+    <!-- ========== 釣り（魚） ========== -->
+    <section id="view-fish" class="view" aria-labelledby="fish-heading">
+      <div class="page-head">
+        <h1 id="fish-heading">🎣 釣り（魚）図鑑</h1>
+        <p>釣りは<strong>体力消費ゼロ</strong>の優秀な金策！夏の桟橋（サメ・カジキ）や採掘場B10F「水晶湖」ではレア魚・古代生物が狙えます。</p>
+      </div>
+      <div class="filter-bar">
+        <input type="search" id="fish-search" class="filter-input" placeholder="魚名・場所・条件で絞り込み…">
+        <select id="fish-season-filter" class="filter-select" aria-label="季節で絞り込み">
+          <option value="all">すべての季節</option>
+          <option value="spring">🌸 はるの月</option>
+          <option value="summer">☀️ なつの月</option>
+          <option value="autumn">🍁 あきの月</option>
+          <option value="winter">❄️ ふゆの月</option>
+        </select>
+        <select id="fish-location-filter" class="filter-select" aria-label="釣り場で絞り込み">
+          <option value="all">すべての場所</option>
+          <option value="ザクザク浜辺">ザクザク浜辺（海・桟橋）</option>
+          <option value="ふれあい川">ふれあい川</option>
+          <option value="プルプル山">プルプル山</option>
+          <option value="水晶湖">水晶湖（採掘場B10F）</option>
+        </select>
+        <select id="fish-rarity-filter" class="filter-select" aria-label="レア度で絞り込み">
+          <option value="all">すべてのレア度</option>
+          <option value="定番">定番</option>
+          <option value="レア">レア</option>
+          <option value="超レア">超レア</option>
+        </select>
+      </div>
+      <div class="count-bar" id="fish-count"></div>
+      <div class="card-grid card-grid-items" id="fish-grid"></div>
+    </section>
+
+    <!-- ========== 虫とり ========== -->
+    <section id="view-bugs" class="view" aria-labelledby="bugs-heading">
+      <div class="page-head">
+        <h1 id="bugs-heading">🐞 虫とり図鑑</h1>
+        <p>虫は走って近づくと逃げられます。歩いて接近するか「石ころぼうし」等を活用しよう！カブト・クワガタは木に<strong>虫蜜</strong>を塗ると集まりやすくなります。</p>
+      </div>
+      <div class="filter-bar">
+        <input type="search" id="bug-search" class="filter-input" placeholder="虫名・場所・時間帯で絞り込み…">
+        <select id="bug-season-filter" class="filter-select" aria-label="季節で絞り込み">
+          <option value="all">すべての季節</option>
+          <option value="spring">🌸 はるの月</option>
+          <option value="summer">☀️ なつの月</option>
+          <option value="autumn">🍁 あきの月</option>
+          <option value="winter">❄️ ふゆの月</option>
+        </select>
+        <select id="bug-cat-filter" class="filter-select" aria-label="分類で絞り込み">
+          <option value="all">すべての分類</option>
+        </select>
+        <select id="bug-time-filter" class="filter-select" aria-label="時間帯で絞り込み">
+          <option value="all">すべての時間帯</option>
+          <option value="早朝">早朝</option>
+          <option value="昼">昼</option>
+          <option value="夜">夜</option>
+        </select>
+      </div>
+      <div class="count-bar" id="bug-count"></div>
+      <div class="card-grid card-grid-items" id="bug-grid"></div>
+    </section>
+
+    <!-- ========== 採掘・動物・強化・増築 ========== -->
+    <section id="view-ranch" class="view" aria-labelledby="ranch-heading">
+      <div class="page-head">
+        <h1 id="ranch-heading">⛏️ 採掘・農具強化・動物・メーカー・増築</h1>
+        <p>地下10階の採掘場データから、鍛冶屋ゴンゴンの農具強化、メリーモの動物、メーカー6種、大工屋ベルオリバーの増築素材を一覧でチェックできます。</p>
+      </div>
+      <div class="subtab-bar" id="ranch-subtabs" role="tablist" aria-label="牧場データ切替">
+        <button type="button" class="subtab is-active" data-ranch-tab="mining" role="tab">⛏️ 採掘・宝石・化石</button>
+        <button type="button" class="subtab" data-ranch-tab="upgrades" role="tab">⚒️ 農具アップグレード</button>
+        <button type="button" class="subtab" data-ranch-tab="animals" role="tab">🐮 動物一覧</button>
+        <button type="button" class="subtab" data-ranch-tab="makers" role="tab">🏭 メーカー6種</button>
+        <button type="button" class="subtab" data-ranch-tab="expansions" role="tab">🏠 自宅・施設増築</button>
+      </div>
+      <div id="ranch-content"></div>
+    </section>
+
+    <!-- ========== ひみつ道具 ========== -->
+    <section id="view-gadgets" class="view" aria-labelledby="gadgets-heading">
+      <div class="page-head">
+        <h1 id="gadgets-heading">🔔 ひみつ道具一覧</h1>
+        <p>物語進行・自宅増築・作物収穫数・コロボックルショップ（金属のかけら交換）で入手できる便利なひみつ道具まとめ。入手済みにチェックして進捗管理できます。</p>
+      </div>
+      <div class="filter-bar">
+        <input type="search" id="gadget-search" class="filter-input" placeholder="道具名・効果・入手方法で絞り込み…">
+        <div class="chip-group" id="gadget-cat-filters" role="group" aria-label="入手区分フィルタ"></div>
+        <label class="toggle-check">
+          <input type="checkbox" id="gadget-priority-only">
+          <span>最優先・おすすめのみ</span>
+        </label>
+      </div>
+      <div class="count-bar" id="gadget-count"></div>
+      <div class="card-grid card-grid-items" id="gadget-grid"></div>
+    </section>
+
+    <!-- ========== お店・年間行事・攻略ガイド ========== -->
+    <section id="view-shops" class="view" aria-labelledby="shops-heading">
+      <div class="page-head">
+        <h1 id="shops-heading">📅 お店営業時間・年間行事・攻略ガイド</h1>
+        <p>曜日・時間帯別の営業状況チェッカー、春夏秋冬のお祭りカレンダー、序盤攻略＆金策・助っ人のコツをひとまとめにしました。</p>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>🏪 店舗「今、開いてる？」チェッカー＆営業時間表</h2>
+          <span class="tip-badge">月曜日は全店舗営業！</span>
+        </div>
+        <div id="full-shop-checker"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>🎉 年間お祭り・行事カレンダー</h2>
+          <div class="chip-group" id="festival-season-filters" role="group" aria-label="お祭り季節フィルタ"></div>
+        </div>
+        <div class="card-grid card-grid-festivals" id="festival-grid"></div>
+      </section>
+
+      <section class="panel" id="guides-anchor">
+        <div class="panel-head">
+          <h2>🧭 序盤攻略・最短スタートダッシュ</h2>
+        </div>
+        <div class="guide-steps" id="guide-beginner"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>💰 効率金策ガイド（序盤〜終盤）</h2>
+        </div>
+        <div class="card-grid card-grid-2col" id="guide-money"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>🤝 助っ人・コロボックル・攻略の小ネタ</h2>
+        </div>
+        <div class="card-grid card-grid-2col" id="guide-tips"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      『ドラえもん のび太の牧場物語 大自然の王国とみんなの家』（ドラ牧2）非公式ファン攻略サイト。<br>
+      ※掲載データは複数情報をもとに整理した参考値です。ゲーム内品質（☆）や進行度により変動する場合があります。進捗チェックはお使いのブラウザにのみ保存されます。
+    </p>
+  </footer>
+
+  <!-- モバイル下部クイックナビ -->
+  <nav class="mobile-bottom-nav" aria-label="モバイルクイックナビ">
+    <button type="button" data-tab="home" class="mb-btn is-active"><span>🏠</span><small>ホーム</small></button>
+    <button type="button" data-tab="villagers" class="mb-btn"><span>👥</span><small>住人</small></button>
+    <button type="button" data-tab="crops" class="mb-btn"><span>🌱</span><small>作物</small></button>
+    <button type="button" data-tab="shops" class="mb-btn"><span>🏪</span><small>お店</small></button>
+    <button type="button" id="mb-search-btn" class="mb-btn"><span>🔍</span><small>検索</small></button>
+  </nav>
+
+  <!-- 詳細・逆引きネイティブモーダル -->
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <span class="dialog-badge" id="dialog-badge">詳細</span>
+          <h2 id="dialog-title">タイトル</h2>
+        </div>
+        <button type="button" class="dialog-close" id="dialog-close-btn" aria-label="閉じる">✕</button>
+      </div>
+      <div id="dialog-body" class="dialog-body"></div>
+    </div>
+  </dialog>
+
+  <!-- トースト通知 -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- カテゴリ別データファイル（file:// でも動作するよう window.DORA2_DATA に格納） -->
+  <script src="data/villagers.js"></script>
+  <script src="data/crops.js"></script>
+  <script src="data/recipes.js"></script>
+  <script src="data/fish.js"></script>
+  <script src="data/bugs.js"></script>
+  <script src="data/mining_ranch.js"></script>
+  <script src="data/gadgets.js"></script>
+  <script src="data/shops_events.js"></script>
+  <script src="data/guides.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
