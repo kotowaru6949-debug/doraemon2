@@ -178,7 +178,7 @@
         catLabel: '住人',
         title: v.name,
         sub: v.shopOrRole,
-        keywords: norm([v.name, v.group, v.shopOrRole, v.description, ...v.loves, ...v.likes, ...v.dislikes, v.note].join(' ')),
+        keywords: norm([v.name, v.group, v.shopOrRole, v.description, ...v.loves, ...v.likes, ...v.dislikes, ...(v.friendshipUnlocks || []), v.note].join(' ')),
         item: v
       });
     }
@@ -627,7 +627,7 @@
     const list = (DATA.villagers || []).filter(v => {
       if (state.villagerGroup !== 'all' && v.group !== state.villagerGroup) return false;
       if (!q) return true;
-      const hay = norm([v.name, v.group, v.shopOrRole, v.description, ...v.loves, ...v.likes, ...v.easyGifts, ...v.dislikes, v.note].join(' '));
+      const hay = norm([v.name, v.group, v.shopOrRole, v.description, ...v.loves, ...v.likes, ...v.easyGifts, ...v.dislikes, ...(v.friendshipUnlocks || []), v.note].join(' '));
       return hay.includes(q);
     });
 
@@ -667,6 +667,11 @@
           <div class="gift-row">
             <span class="gift-label">💦 苦手</span>
             <div class="pill-wrap">${v.dislikes.map(x => `<span class="item-pill pill-dislike">${esc(x)}</span>`).join('')}</div>
+          </div>` : ''}
+        ${(v.friendshipUnlocks && v.friendshipUnlocks.length) ? `
+          <div class="unlock-box">
+            <span class="unlock-title">🌟 好感度アップで解放・できること</span>
+            <ul class="unlock-list">${v.friendshipUnlocks.map(u => `<li>${esc(u)}</li>`).join('')}</ul>
           </div>` : ''}
         <p class="ic-note">💡 ${esc(v.note)}</p>
       </article>
@@ -1242,6 +1247,7 @@
           <dt>攻略メモ</dt><dd>${esc(v.note)}</dd>
         </dl>
       </div>
+      ${(v.friendshipUnlocks && v.friendshipUnlocks.length) ? `<div class="dialog-section"><h3>🌟 好感度アップで解放・できること</h3><ul class="unlock-list">${v.friendshipUnlocks.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div>` : ''}
       ${v.loves.length ? `<div class="dialog-section"><h3>❤️ 大好物</h3><div class="pill-wrap">${v.loves.map(x => `<button type="button" class="item-pill pill-love" data-open-item="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>` : ''}
       ${v.likes.length ? `<div class="dialog-section"><h3>💙 好物</h3><div class="pill-wrap">${v.likes.map(x => `<button type="button" class="item-pill pill-like" data-open-item="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>` : ''}
       ${v.easyGifts.length ? `<div class="dialog-section"><h3>🌱 序盤おすすめ</h3><div class="pill-wrap">${v.easyGifts.map(x => `<button type="button" class="item-pill pill-easy" data-open-item="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>` : ''}

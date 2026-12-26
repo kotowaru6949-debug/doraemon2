@@ -964,6 +964,117 @@ body {
   gap: 5px;
 }
 
+/* 友好度ガイドパネル＆解放ボックス */
+.friendship-guide {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--pink-soft) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--pink) 30%, var(--border));
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.friendship-guide summary {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 0.96rem;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.friendship-guide summary::-webkit-details-marker { display: none; }
+.friendship-guide summary::after {
+  content: '▼';
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+}
+.friendship-guide[open] summary::after { transform: rotate(180deg); }
+.friendship-guide-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed color-mix(in srgb, var(--pink) 30%, var(--border));
+}
+.fg-col h3 {
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  margin: 0 0 8px;
+}
+.fg-note {
+  margin: 8px 0 0;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+.fg-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.heart-scale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.hs {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+.hs-arrow { font-size: 0.7rem; color: var(--text-muted); }
+.hs-white { background: #f1f0ec; color: #5c5349; }
+.hs-purple { background: #efe8fb; color: #6c43b8; }
+.hs-cyan { background: #e1f5fb; color: #197599; }
+.hs-blue { background: #e3efff; color: #205cb0; }
+.hs-green { background: #e3f6e8; color: #267641; }
+.hs-lime { background: #eff8da; color: #5b7e14; }
+.hs-yellow { background: #fef6cc; color: #9a7000; }
+.hs-orange { background: #fdebd8; color: #b55415; }
+.hs-pink { background: #fde3ea; color: #c4365a; }
+html[data-theme="dark"] .hs-white { background: #363a47; color: #d5d0c7; }
+html[data-theme="dark"] .hs-purple { background: rgba(181,153,238,0.22); color: #cbb6f7; }
+html[data-theme="dark"] .hs-cyan { background: rgba(96,204,235,0.22); color: #94dcf2; }
+html[data-theme="dark"] .hs-blue { background: rgba(108,180,247,0.22); color: #9ccbf8; }
+html[data-theme="dark"] .hs-green { background: rgba(105,189,129,0.22); color: #92d8a6; }
+html[data-theme="dark"] .hs-lime { background: rgba(169,214,88,0.22); color: #c4e48b; }
+html[data-theme="dark"] .hs-yellow { background: rgba(240,201,84,0.22); color: #f6dc88; }
+html[data-theme="dark"] .hs-orange { background: rgba(240,151,88,0.22); color: #f6ba8e; }
+html[data-theme="dark"] .hs-pink { background: rgba(242,143,163,0.24); color: #f7b0be; }
+
+.unlock-box {
+  background: color-mix(in srgb, var(--yellow-soft) 72%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--yellow) 32%, transparent);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+.unlock-title {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 900;
+  color: var(--yellow);
+  margin-bottom: 4px;
+}
+.unlock-list {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 0.78rem;
+  color: var(--text-sub);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
 /* クリック可能アイテムチップ */
 .item-pill {
   display: inline-flex;
