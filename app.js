@@ -1013,6 +1013,7 @@
 
     if (state.ranchTab === 'animals') {
       root.innerHTML = `
+        <p class="panel-sub" style="margin-bottom:12px;">※毎日エサ＆ふれあいをしていれば小屋飼いだけでも病気になりません（悪天候の放牧・夜間放置・エサ忘れに注意）。最大増築の「呼び鈴」がつくまでは無理に放牧しなくてもOK！</p>
         <div class="card-grid card-grid-items">
           ${(DATA.animals || []).map(a => `
             <article class="item-card">
