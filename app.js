@@ -1035,7 +1035,7 @@
 
     if (state.ranchTab === 'makers') {
       root.innerHTML = `
-        <p class="panel-sub" style="margin-bottom:12px;">※ライトのイベントを進めると作成可能になる牧場内の加工施設です。</p>
+        <p class="panel-sub" style="margin-bottom:12px;">※種・製粉機以外は、大工屋ベルオリバーで「動物小屋」「ニワトリ小屋」を増築すると鍛冶屋ゴゴン（火曜定休）のメニューに追加されます。</p>
         <div class="card-grid card-grid-items">
           ${(DATA.makers || []).map(m => {
             const checked = Boolean(state.checked[m.id]);
@@ -1046,6 +1046,7 @@
                   <button type="button" class="check-toggle ${checked ? 'is-on' : ''}" data-check-id="${esc(m.id)}" aria-label="${esc(m.name)}を設置済みにする" aria-pressed="${checked}">✓</button>
                 </div>
                 <div class="ic-stats" style="grid-template-columns:1fr;">
+                  ${m.unlock ? `<div class="ic-stat"><span>解放条件</span><strong>${esc(m.unlock)}</strong></div>` : ''}
                   <div class="ic-stat"><span>必要素材</span><strong>${esc(m.materials)}</strong></div>
                 </div>
                 <p class="ic-note">${esc(m.effect)}</p>
